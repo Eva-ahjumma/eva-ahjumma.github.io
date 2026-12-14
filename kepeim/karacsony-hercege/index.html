@@ -1,0 +1,253 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>A karácsony hercege</title><style>
+:root{--ink:#633b35;--paper:#f8f3e8}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}body{font-family:Georgia,serif}.book{width:min(100%,1000px);margin:0 auto;padding:12px 12px 90px}.cover{display:block;position:relative;width:100%;text-align:center}.cover img{display:block;width:100%;height:auto;max-height:calc(100dvh - 24px);object-fit:contain;margin:auto}.choice{position:absolute;top:3.3%;height:5.5%;cursor:pointer;background:transparent;border:0;padding:0}.choice.hu{left:69%;width:13%}.choice.en{left:84%;width:13%}.page{display:none;width:100%;text-align:center}.back-cover[hidden]{display:none!important}.back-cover{display:none;width:100%;text-align:center}.back-cover > img{display:block;width:100%;height:auto;max-height:calc(100dvh - 24px);object-fit:contain;margin:0 auto}@media(max-width:600px){.back-cover > img{max-height:calc(100dvh - 12px)}}.page img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 105px);object-fit:contain;margin:0 auto}.controls[hidden]{display:none!important}.controls{position:fixed!important;z-index:2147483647!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;display:flex;align-items:center;justify-content:center;gap:clamp(22px,5vw,52px);margin:0!important;padding:8px 16px max(12px,env(safe-area-inset-bottom))!important;background:rgba(248,243,232,.98)!important;color:var(--ink)!important;font-family:Georgia,serif;font-style:italic;font-size:clamp(17px,2.4vw,23px);box-shadow:0 -2px 8px rgba(80,55,30,.12)}.arrow{display:flex!important;align-items:center;justify-content:center;min-width:56px;min-height:52px;border:0!important;border-radius:0!important;background:transparent!important;color:#a77b2e!important;font:900 58px/1 Arial,sans-serif!important;padding:0 8px!important;cursor:pointer!important;appearance:none;-webkit-appearance:none;text-shadow:0 1px 0 #fff}.count{min-width:76px;text-align:center;white-space:nowrap}@media(max-width:600px){.book{padding:6px 6px 86px}.cover img{max-height:calc(100dvh - 12px)}.page img{max-height:calc(100dvh - 100px)}.controls{gap:22px}.arrow{min-width:52px;min-height:50px;font-size:54px!important}}
+
+/* Final approved cover sizing: hit areas are anchored to the actual image box. */
+.cover{
+  position:relative!important;width:fit-content!important;
+  max-width:100%!important;margin:12px auto 0!important;text-align:center!important;
+}
+.cover img{
+  display:block!important;width:auto!important;max-width:100%!important;height:auto!important;
+  max-height:calc(100dvh - 24px)!important;object-fit:contain!important;margin:0 auto!important;
+}
+.choice{
+  position:absolute!important;top:3.3%!important;height:5.5%!important;z-index:30!important;
+  cursor:pointer!important;background:transparent!important;border:0!important;padding:0!important;
+}
+.choice.hu{left:69%!important;width:13%!important}
+.choice.en{left:84%!important;width:13%!important}
+.back-cover{
+  display:none;width:fit-content!important;max-width:100%!important;margin:12px auto 0!important;
+  position:relative!important;text-align:center!important;
+}
+.back-cover > img{
+  display:block!important;width:auto!important;max-width:100%!important;height:auto!important;
+  max-height:calc(100dvh - 24px)!important;object-fit:contain!important;margin:0 auto!important;
+}
+/* Keep the left arrow available on page 34 so readers can return to page 33. */
+.controls.final-page #prev{visibility:visible!important;pointer-events:auto!important}
+.controls.final-page #prev:disabled{opacity:1!important;cursor:pointer!important}
+.controls.back-cover-mode{justify-content:center!important;gap:0!important;bottom:12px!important;padding:0!important;background:transparent!important;box-shadow:none!important}
+.controls.back-cover-mode .arrow{flex-basis:72px!important;width:72px!important}
+.controls.back-cover-mode #count,
+.controls.back-cover-mode #next{display:none!important}
+.arrow{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 clamp(66px,8vw,104px)!important;width:clamp(66px,8vw,104px)!important;
+  min-width:0!important;min-height:0!important;height:auto!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  padding:0!important;cursor:pointer!important;appearance:none;-webkit-appearance:none;
+  box-shadow:none!important;text-shadow:none!important;font-size:0!important;line-height:0!important;
+}
+.arrow img{display:block!important;width:100%!important;height:auto!important;object-fit:contain!important;pointer-events:none!important}
+.controls{gap:clamp(12px,3vw,34px)!important}
+@media(max-width:600px){
+  .cover img,.back-cover > img{max-height:calc(100dvh - 12px)!important;max-width:100%!important}
+  .arrow{flex-basis:68px!important;width:68px!important}
+  .controls{gap:12px!important}
+}
+
+
+/* Gold return-to-home link: front cover left, back cover centered in its free top margin. */
+.home-link{
+  position:absolute;z-index:40;height:5.5%;
+  display:flex;align-items:center;width:max-content;max-width:90%;
+  color:#f2c66f;font-family:Georgia,serif;font-size:clamp(13px,1.8vw,19px);
+  font-style:italic;line-height:1.15;text-decoration:none;white-space:nowrap;
+  text-shadow:0 1px 3px #1a0903,0 0 5px rgba(0,0,0,.85);
+}
+/* Opening cover: align the link to the left, opposite the language flags. */
+.cover .home-link{
+  top:3.3%;left:4%;right:auto;transform:none;justify-content:flex-start;text-align:left;
+}
+/* Back cover: center the link in the clear chocolate-brown space above the artwork. */
+.back-cover .home-link{
+  top:2.5%;left:50%;right:auto;transform:translateX(-50%);
+  justify-content:center;text-align:center;
+}
+/* Back-cover return arrow: below the closing text, on the lower-left side of the gold flourish. */
+.back-cover-prev{
+  position:absolute;z-index:45;left:5.2%;top:83.2%;
+  display:flex;align-items:center;justify-content:center;
+  width:clamp(52px,10%,90px);height:clamp(44px,5.2%,64px);
+  margin:0;padding:0;border:0;border-radius:0;
+  background:transparent;box-shadow:none;cursor:pointer;
+  appearance:none;-webkit-appearance:none;
+}
+.back-cover-prev img{
+  display:block!important;width:100%!important;height:auto!important;
+  max-width:none!important;max-height:100%!important;margin:0!important;
+  object-fit:contain!important;pointer-events:none!important;
+}
+.back-cover-prev:hover img,.back-cover-prev:focus-visible img{
+  filter:brightness(1.12);
+}
+.back-cover-prev:focus-visible{outline:2px solid #f2c66f;outline-offset:3px;border-radius:3px;}
+.home-link:hover,.home-link:focus-visible{
+  color:#ffe5a0;text-decoration:underline;text-underline-offset:3px;
+  outline:none;
+}
+@media(max-width:600px){
+  .cover .home-link{top:3.3%;left:3%;height:5.5%;font-size:clamp(9px,2.8vw,12px);}
+  .back-cover .home-link{top:2.2%;left:50%;right:auto;transform:translateX(-50%);height:5.5%;font-size:clamp(9px,2.8vw,12px);max-width:92%;}
+  .back-cover-prev{left:4.5%;top:83.2%;width:clamp(48px,12%,62px);height:46px;}
+}
+
+</style></head><body>
+<main class="book"><section class="cover" id="cover"><a class="home-link" id="homeLinkFront" href="../../index.html" lang="hu">Vissza a főoldalra</a><img id="coverImg" src="mesekep/cover-front-hu.webp" data-eng="mesekep/cover-front-en.webp" alt="A karácsony hercege könyvborító"><button class="choice hu" type="button" aria-label="Magyar nyelv"></button><button class="choice en" type="button" aria-label="English"></button></section><section class="page" id="page"><img id="story" alt="Meselap"></section><section class="back-cover" id="backCover" aria-label="A karácsony hercege hátsó borítója"><a class="home-link" id="homeLinkBack" href="../../index.html" lang="hu">Vissza a főoldalra</a><img id="backCoverImg" src="mesekep/cover-back-hu.webp" data-eng="mesekep/cover-back-en.webp" alt="A mese véget ért… de a varázslat velünk marad."><button class="back-cover-prev" id="backCoverPrev" type="button" aria-label="Vissza az utolsó meselapra"><img src="mesekep/arrow-left.webp" alt=""></button></section></main><nav class="controls" id="controls" hidden aria-label="Lapozás"><button class="arrow" id="prev" type="button" aria-label="Előző oldal"><img alt="" src="mesekep/arrow-left.webp"></button><span class="count" id="count">1 / 34</span><button class="arrow" id="next" type="button" aria-label="Következő oldal"><img alt="" src="mesekep/arrow-right.webp"></button></nav><script>
+const backCover=document.getElementById('backCover');const order=["0", "1", "2", "2.1", "2.2", "2.3", "2.4", "3", "4", "5", "6.1", "6.2", "7", "8", "9", "10", "11", "12.1", "12.2", "13", "13.1", "14", "15", "16", "16.1", "17", "18", "19", "20", "21", "22", "23", "24", "25"], images={"hun":{"0":"mesekep/page-hu-01.webp","1":"mesekep/page-hu-02.webp","2":"mesekep/page-hu-03.webp","2.1":"mesekep/page-hu-04.webp","2.2":"mesekep/page-hu-05.webp","2.3":"mesekep/page-hu-06.webp","2.4":"mesekep/page-hu-07.webp","3":"mesekep/page-hu-08.webp","4":"mesekep/page-hu-09.webp","5":"mesekep/page-hu-10.webp","6.1":"mesekep/page-hu-11.webp","6.2":"mesekep/page-hu-12.webp","7":"mesekep/page-hu-13.webp","8":"mesekep/page-hu-14.webp","9":"mesekep/page-hu-15.webp","10":"mesekep/page-hu-16.webp","11":"mesekep/page-hu-17.webp","12.1":"mesekep/page-hu-18.webp","12.2":"mesekep/page-hu-19.webp","13":"mesekep/page-hu-20.webp","13.1":"mesekep/page-hu-21.webp","14":"mesekep/page-hu-22.webp","15":"mesekep/page-hu-23.webp","16":"mesekep/page-hu-24.webp","16.1":"mesekep/page-hu-25.webp","17":"mesekep/page-hu-26.webp","18":"mesekep/page-hu-27.webp","19":"mesekep/page-hu-28.webp","20":"mesekep/page-hu-29.webp","21":"mesekep/page-hu-30.webp","22":"mesekep/page-hu-31.webp","23":"mesekep/page-hu-32.webp","24":"mesekep/page-hu-33.webp","25":"mesekep/page-hu-34.webp"},"eng":{"0":"mesekep/page-en-01.webp","1":"mesekep/page-en-02.webp","2":"mesekep/page-en-03.webp","2.1":"mesekep/page-en-04.webp","2.2":"mesekep/page-en-05.webp","2.3":"mesekep/page-en-06.webp","2.4":"mesekep/page-en-07.webp","3":"mesekep/page-en-08.webp","4":"mesekep/page-en-09.webp","5":"mesekep/page-en-10.webp","6.1":"mesekep/page-en-11.webp","6.2":"mesekep/page-en-12.webp","7":"mesekep/page-en-13.webp","8":"mesekep/page-en-14.webp","9":"mesekep/page-en-15.webp","10":"mesekep/page-en-16.webp","11":"mesekep/page-en-17.webp","12.1":"mesekep/page-en-18.webp","12.2":"mesekep/page-en-19.webp","13":"mesekep/page-en-20.webp","13.1":"mesekep/page-en-21.webp","14":"mesekep/page-en-22.webp","15":"mesekep/page-en-23.webp","16":"mesekep/page-en-24.webp","16.1":"mesekep/page-en-25.webp","17":"mesekep/page-en-26.webp","18":"mesekep/page-en-27.webp","19":"mesekep/page-en-28.webp","20":"mesekep/page-en-29.webp","21":"mesekep/page-en-30.webp","22":"mesekep/page-en-31.webp","23":"mesekep/page-en-32.webp","24":"mesekep/page-en-33.webp","25":"mesekep/page-en-34.webp"}};let lang='hun',idx=0;
+const cover=document.getElementById('cover');
+const page=document.getElementById('page');
+const story=document.getElementById('story');
+const count=document.getElementById('count');
+const controls=document.getElementById('controls');
+const coverImg=document.getElementById('coverImg');
+const backCoverImg=document.getElementById('backCoverImg');
+const homeLinkFront=document.getElementById('homeLinkFront');const homeLinkBack=document.getElementById('homeLinkBack');
+const backCoverPrev=document.getElementById('backCoverPrev');
+const prevButton=document.getElementById('prev');
+const nextButton=document.getElementById('next');
+const originalHungarianFrontCover=coverImg.getAttribute('src');
+const englishFrontCover=coverImg.getAttribute('data-eng');
+const originalHungarianBackCover=backCoverImg.getAttribute('src');
+
+function updateHomeLinks(){
+  const english=lang==='eng';
+  const href=english?'../../index-en.html':'../../index.html';
+  const label=english?'Back to homepage':'Vissza a főoldalra';
+  [homeLinkFront,homeLinkBack].forEach(link=>{
+    link.href=href;
+    link.textContent=label;
+    link.lang=english?'en':'hu';
+    link.setAttribute('aria-label',label);
+    link.title=label;
+  });
+  backCoverPrev.setAttribute('aria-label',english?'Return to the last story page':'Vissza az utolsó meselapra');
+}
+updateHomeLinks();
+
+function selectLanguage(language,event){
+  if(event){event.preventDefault();event.stopPropagation();}
+  if(language!=='hun' && language!=='eng') return;
+  lang=language;
+  const english=lang==='eng';
+  coverImg.src=english && englishFrontCover ? englishFrontCover : originalHungarianFrontCover;
+  coverImg.alt=english ? 'The Prince of Christmas book cover' : 'A karácsony hercege könyvborító';
+  document.documentElement.lang=english?'en':'hu';
+  updateHomeLinks();
+}
+
+function start(){
+  idx=0;
+  cover.style.display='none';
+  page.style.display='block';
+  backCover.hidden=true;
+  backCover.style.display='none';
+  controls.hidden=false;
+  controls.classList.remove('back-cover-mode','final-page');
+  show();
+}
+
+function show(){
+  story.src=images[lang][order[idx]];
+  count.textContent=(idx+1)+' / '+order.length;
+  document.documentElement.lang=lang==='hun'?'hu':'en';
+  controls.classList.remove('back-cover-mode');
+  controls.classList.toggle('final-page',idx===order.length-1);
+  /* Both arrows remain active on page 34: left returns to 33, right closes the book. */
+  prevButton.disabled=false;
+  prevButton.removeAttribute('aria-hidden');
+  nextButton.disabled=false;
+  nextButton.removeAttribute('aria-hidden');
+}
+
+function showBackCover(){
+  updateHomeLinks();
+  page.style.display='none';
+  cover.style.display='none';
+  const english=lang==='eng';
+  backCoverImg.src=english && backCoverImg.dataset.eng ? backCoverImg.dataset.eng : originalHungarianBackCover;
+  backCoverImg.alt=english
+    ? 'The story has ended… but the magic will stay with us.'
+    : 'A mese véget ért… de a varázslat velünk marad.';
+  backCover.hidden=false;
+  backCover.style.display='block';
+  /* The back-cover arrow is positioned on the cover itself, not in the page navigator. */
+  controls.hidden=true;
+  controls.classList.remove('final-page','back-cover-mode');
+  prevButton.disabled=false;
+  prevButton.removeAttribute('aria-hidden');
+  nextButton.disabled=false;
+  nextButton.removeAttribute('aria-hidden');
+}
+
+/* On the back cover, the gold left arrow returns to the final story page (page 34). */
+backCoverPrev.addEventListener('click',()=>{
+  backCover.hidden=true;
+  backCover.style.display='none';
+  idx=order.length-1;
+  page.style.display='block';
+  controls.hidden=false;
+  show();
+});
+
+/* The flags only select the language. They never start the story. */
+document.querySelector('.choice.hu').addEventListener('click',event=>selectLanguage('hun',event));
+document.querySelector('.choice.en').addEventListener('click',event=>selectLanguage('eng',event));
+
+/* Only a click on the actual cover artwork starts the selected language. */
+coverImg.addEventListener('click',start);
+coverImg.addEventListener('keydown',event=>{
+  if(event.key==='Enter' || event.key===' '){event.preventDefault();start();}
+});
+
+prevButton.addEventListener('click',()=>{
+  if(controls.classList.contains('back-cover-mode')){
+      backCover.hidden=true;
+    backCover.style.display='none';
+    idx=order.length-1;
+    page.style.display='block';
+    controls.hidden=false;
+    show();
+    return;
+  }
+  if(idx===0){
+    page.style.display='none';
+    controls.hidden=true;
+    controls.classList.remove('final-page','back-cover-mode');
+    backCover.hidden=true;
+    backCover.style.display='none';
+    cover.style.display='block';
+      /* The previously selected language's front cover remains on screen. */
+  }else{
+    idx--;
+    show();
+  }
+});
+
+nextButton.addEventListener('click',()=>{
+  if(controls.classList.contains('back-cover-mode')) return;
+  if(idx<order.length-1){
+    idx++;
+    show();
+  }else{
+    showBackCover();
+  }
+});
+
+document.addEventListener('keydown',event=>{
+  if(!backCover.hidden && event.key==='ArrowLeft'){
+    event.preventDefault();
+    backCoverPrev.click();
+    return;
+  }
+  if(controls.hidden) return;
+  if(event.key==='ArrowLeft'){
+    event.preventDefault();
+    prevButton.click();
+  }else if(event.key==='ArrowRight' && !controls.classList.contains('back-cover-mode')){
+    event.preventDefault();
+    nextButton.click();
+  }
+});
+</script></body></html>
