@@ -1,0 +1,83 @@
+
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Képeim | Eva ahjumma alkotóműhelye</title>
+<link rel="stylesheet" href="style.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+.lang-switch{position:absolute;right:3.5%;top:0;height:100%;display:flex;align-items:center;justify-content:center;gap:clamp(5px,.7vw,10px);white-space:nowrap}
+.lang-switch a{display:inline-flex;align-items:center;gap:.12em;appearance:none;border:0;padding:0;margin:0;background:transparent;color:#ffe9a7;font:italic clamp(10px,1.25vw,17px)/1 Georgia,"Times New Roman",serif;text-shadow:0 1px 2px #160900;text-decoration:none;white-space:nowrap}
+.lang-switch a:hover,.lang-switch a:focus-visible{color:#fff}
+.flag{display:inline-block;width:1.12em;height:1.12em;vertical-align:-.18em;margin-right:.22em;border-radius:50%;box-shadow:0 0 0 1px rgba(255,222,140,.9),0 1px 3px #170900;overflow:hidden;flex:0 0 auto}
+.flag-hu{background:linear-gradient(to bottom,#ce2939 0 33.333%,#fff 33.333% 66.666%,#477050 66.666% 100%)}
+.flag-uk{background-color:#012169;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Crect width='60' height='30' fill='%23012169'/%3E%3Cpath d='M0 0L60 30M60 0L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0L60 30M60 0L0 30' stroke='%23C8102E' stroke-width='2.5'/%3E%3Cpath d='M30 0V30M0 15H60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0V30M0 15H60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E");background-size:100% 100%;background-repeat:no-repeat}
+.lang-switch a:focus-visible{outline:2px solid #fff0a8;outline-offset:3px}
+.site-nav{position:relative;padding-right:14px}
+@media(max-width:700px){.site-nav{padding-right:22%;gap:0 6px;flex-wrap:nowrap;justify-content:flex-start}.site-nav>a{font-size:clamp(9px,2.7vw,12px);flex:0 0 auto}.lang-switch{right:2.5%;gap:3px}.lang-switch a{font-size:10px}.flag{width:1em;height:1em}}
+
+
+/* Galériakatalógus: a meglévő Karácsonyi mese-doboz stílusához igazítva */
+.gallery-featured-wrap{display:flex;justify-content:center;margin:30px auto 22px;width:100%}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:0 auto 8px;width:min(100%,850px)}
+.gallery-card{box-sizing:border-box;width:100%;height:112px;min-height:112px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:3px double #bd9138;border-radius:0;background:linear-gradient(180deg,#48230d 0%,#281104 100%);color:#f2ce79;text-align:center;text-decoration:none;box-shadow:0 3px 9px rgba(45,22,5,.3);font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-style:italic;transition:box-shadow .18s ease,border-color .18s ease}
+.gallery-card:hover,.gallery-card:focus-visible{border-color:#e0b64f;box-shadow:0 4px 12px rgba(45,22,5,.4);outline:none}
+.gallery-featured{width:min(100%,650px);height:102px;min-height:102px}
+.gallery-card-title{display:block;font-size:clamp(19px,2vw,24px);line-height:1.12;font-weight:normal}
+.gallery-card-subtitle{display:block;max-width:38em;font-size:clamp(14px,1.35vw,17px);line-height:1.16}
+.gallery-card-action{display:block;margin-top:1px;color:#f2ce79;font-size:clamp(14px,1.35vw,17px);line-height:1.15;text-decoration:none}
+.gallery-card.is-pending{cursor:default}
+@media(max-width:620px){.gallery-featured-wrap{margin:24px auto 18px}.gallery-grid{grid-template-columns:1fr;width:min(100%,480px);gap:12px}.gallery-card{height:108px;min-height:108px}.gallery-featured{height:100px;min-height:100px}}
+
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Fő navigáció">
+<a href="index.html">Főoldal</a>
+<a href="rolam.html">Rólam</a>
+<a href="irasaim.html">Írásaim</a>
+<a href="kepeim.html">Képeim</a>
+<a href="kapcsolat.html">Kapcsolat</a>
+<div class="lang-switch" aria-label="Nyelvválasztás">
+<a href="kepeim.html" aria-label="Magyar oldal"><span class="flag flag-hu" aria-hidden="true"></span>HUN</a>
+<a href="kepeim-en.html" aria-label="English page"><span class="flag flag-uk" aria-hidden="true"></span>EN</a>
+</div>
+</nav>
+<main><section class="panel">
+<h1>Képeim</h1>
+<p class="subtitle">Képek, pillanatok és történetek szavak nélkül.</p>
+<p class="note">A galériák folyamatosan bővülnek.</p>
+
+<div class="gallery-featured-wrap">
+  <a class="gallery-card gallery-featured" href="kepeim/karacsony-hercege/index.html">
+    <span class="gallery-card-title">Karácsonyi mese</span>
+    <span class="gallery-card-action">Mesekönyv megnyitása →</span>
+  </a>
+</div>
+<div class="gallery-grid" aria-label="Galériák">
+  <a class="gallery-card" href="kepeim/lee-joon-gi/index.html" aria-label="Lee Joon Gi galéria megnyitása">
+    <span class="gallery-card-title">Lee Joon Gi galéria</span>
+    <span class="gallery-card-subtitle">Karakterek, akiket ő ihletett, és az én képzeletem keltett életre.</span>
+    <span class="gallery-card-action">A galéria megnyitása</span>
+  </a>
+  <a class="gallery-card" href="kepeim/egy-maszk-es-aki-mogotte-van/index.html" aria-label="Egy maszk és aki mögötte van galéria megnyitása">
+    <span class="gallery-card-title">Egy maszk és aki mögötte van</span>
+    <span class="gallery-card-subtitle">Egy lélek története.</span>
+    <span class="gallery-card-action">A galéria megnyitása</span>
+  </a>
+  <div class="gallery-card is-pending" aria-label="Későbbi galéria helye">
+    <span class="gallery-card-title">Hamarosan</span>
+    <span class="gallery-card-subtitle">Egy újabb alkotói világ készülőben.</span>
+    <span class="gallery-card-action">A galéria megnyitása</span>
+  </div>
+  <div class="gallery-card is-pending" aria-label="További galéria helye">
+    <span class="gallery-card-title">További galéria</span>
+    <span class="gallery-card-subtitle">Újabb képi történet készülőben.</span>
+    <span class="gallery-card-action">A galéria megnyitása</span>
+  </div>
+</div>
+
+</section></main>
+</body></html>
