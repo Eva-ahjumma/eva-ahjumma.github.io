@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Írásaim | Eva ahjumma alkotóműhelye</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Beágyazott közös stíluslap: az oldal helyi előnézetben is ugyanúgy jelenjen meg. */
+
+
+:root{--wood:#241308;--gold:#d9a52f;--cream:#fff0c9;--ink:#4a1d0d;--panel:#3a1d0c}
+*{box-sizing:border-box}
+html{min-height:100%;background:#241308}
+body{margin:0;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at top,#70451d 0,#241308 68%);min-height:100vh}
+a{color:inherit}
+.site-nav{display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,38px);flex-wrap:wrap;padding:17px 14px;background:linear-gradient(#160b05,#3b1c09 55%,#160b05);border-bottom:3px double var(--gold);box-shadow:0 4px 14px #0008}
+.site-nav a{text-decoration:none;color:#f4d47c;font-size:clamp(16px,2.2vw,23px);font-style:italic;white-space:nowrap}
+.site-nav a:hover,.site-nav a:focus{color:#fff2bf;text-decoration:underline;text-underline-offset:5px}
+main{width:min(100% - 28px,1050px);margin:34px auto 60px}
+.panel{background:linear-gradient(135deg,#fff1cf,#f8dfaa 48%,#fff0ca);color:var(--ink);border:8px ridge #bd8730;border-radius:8px;box-shadow:0 10px 28px #0008;padding:clamp(22px,5vw,54px);position:relative}
+.panel:before{content:"";position:absolute;inset:9px;border:1px solid #b47a25;pointer-events:none}
+h1{font-size:clamp(30px,5vw,48px);font-weight:normal;font-style:italic;text-align:center;margin:0 0 14px;color:#702b16}
+.subtitle{text-align:center;font-style:italic;font-size:clamp(17px,2.5vw,22px);margin:0 0 30px}
+p{font-size:18px;line-height:1.7}
+.entry{display:block;text-align:center;margin:28px auto 10px;padding:17px 20px;max-width:650px;background:linear-gradient(#4a250f,#211006);border:3px double var(--gold);color:#f5d37a;text-decoration:none;font-size:clamp(20px,3vw,27px);font-style:italic;box-shadow:0 4px 12px #0005}
+.entry:hover,.entry:focus{filter:brightness(1.2)}
+.note{text-align:center;font-style:italic}
+footer{text-align:center;color:#e6c16c;padding:20px;font-style:italic}
+.home-wrap{max-width:1200px;margin:0 auto;position:relative;line-height:0}
+.home-wrap img{display:block;width:100%;height:auto}
+.hotspot{position:absolute;display:block;z-index:2}
+.hotspot{cursor:pointer}
+.hotspot:focus{outline:none}
+@media(max-width:600px){.site-nav{gap:10px 18px}.panel{padding:25px 19px}.panel:before{inset:5px}p{font-size:16px}}
+
+</style>
+<style>
+.lang-switch{position:absolute;right:3.5%;top:0;height:100%;display:flex;align-items:center;justify-content:center;gap:clamp(5px,.7vw,10px);white-space:nowrap}
+.lang-switch a{display:inline-flex;align-items:center;gap:.12em;appearance:none;border:0;padding:0;margin:0;background:transparent;color:#ffe9a7;font:italic clamp(10px,1.25vw,17px)/1 Georgia,"Times New Roman",serif;text-shadow:0 1px 2px #160900;text-decoration:none;white-space:nowrap}
+.lang-switch a:hover,.lang-switch a:focus-visible{color:#fff}
+.flag{display:inline-block;width:1.12em;height:1.12em;vertical-align:-.18em;margin-right:.22em;border-radius:50%;box-shadow:0 0 0 1px rgba(255,222,140,.9),0 1px 3px #170900;overflow:hidden;flex:0 0 auto}
+.flag-hu{background:linear-gradient(to bottom,#ce2939 0 33.333%,#fff 33.333% 66.666%,#477050 66.666% 100%)}
+.flag-uk{background-color:#012169;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Crect width='60' height='30' fill='%23012169'/%3E%3Cpath d='M0 0L60 30M60 0L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0L60 30M60 0L0 30' stroke='%23C8102E' stroke-width='2.5'/%3E%3Cpath d='M30 0V30M0 15H60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0V30M0 15H60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E");background-size:100% 100%;background-repeat:no-repeat}
+.lang-switch a:focus-visible{outline:2px solid #fff0a8;outline-offset:3px}
+.site-nav{position:relative;padding-right:14px}
+@media(max-width:700px){.site-nav{padding:10px 22% 10px 8px;gap:0 6px;flex-wrap:nowrap;justify-content:flex-start}.site-nav>a{font-size:clamp(9px,2.7vw,12px);flex:0 0 auto}.lang-switch{right:2.5%;gap:3px}.lang-switch a{font-size:10px}.flag{width:1em;height:1em}}
+</style>
+
+</head>
+<body>
+<nav class="site-nav mobile-compact-nav" aria-label="Fő navigáció">
+<a href="index.html">Főoldal</a>
+<a href="rolam.html">Rólam</a>
+<a href="irasaim.html">Írásaim</a>
+<a href="kepeim.html">Képeim</a>
+<a href="kapcsolat.html">Kapcsolat</a>
+<div class="lang-switch" aria-label="Nyelvválasztás">
+<a href="irasaim.html" aria-label="Magyar oldal"><span class="flag flag-hu" aria-hidden="true"></span>HUN</a>
+<a href="irasaim-en.html" aria-label="English page"><span class="flag flag-uk" aria-hidden="true"></span>EN</a>
+</div>
+</nav>
+<main>
+<section class="panel">
+<h1>Írásaim</h1>
+<p class="subtitle">Történetek, amelyek szavakból építenek világot.</p>
+<p>Az elkészült regényem itt olvasható:</p>
+<a class="entry" href="a-mult-ami-osszekot.html" target="_blank" rel="noopener">A múlt, ami összeköt</a>
+<p class="note">A regény külön oldalon nyílik meg.</p>
+</section>
+</main>
+</body>
+</html>
